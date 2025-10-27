@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Portfolio Website
 
-## Getting Started
+A modern, responsive portfolio website built with Next.js,React,and Tailwind CSS. Features smooth animations, dynamic content, and a clean, professional design.
 
-First, run the development server:
+***
 
+## ✨ Features
+
+- 🎨 Modern UI with gradient effects and smooth animations
+- 📱 Fully responsive design (mobile, tablet, desktop)
+- ⚡ Fast performance with Next.js
+- 🎯 Interactive project showcase with filters
+- 💼 Experience and education timeline
+- 🛠️ Skills section with progress bars
+- 📧 Contact form with validation
+- 🌐 Social media integration
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15
+- **Language:** JavaScript/TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** React Icons
+- **Animations:** Particle Background & Tailwind CSS Transitions
+- **Deployment:** Vercel 
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
+git clone https://github.com/MahmoudSfn123/portfolio.git
+cd portfolio
+```
+
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Create a .env.local file in the root directory (see .env.example)
+
+4. Run the development server:
+```bash 
 npm run dev
 # or
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open http://localhost:3000 in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
+```
+portfolio/
+├── app/
+|   ├── api/
+|   |   ├──contact/
+|   |   |   └── routes.js   # Nodemailer     
+│   ├── layout.tsx          # Root layout
+│   ├── page.tsx            # Home page
+|   ├──favicon.ico
+│   └── globals.css        # Global styles
+├── components/
+│   ├── Hero.tsx          # Hero section
+│   ├── About.tsx         # About section
+│   ├── Skills.tsx        # Skills section
+│   ├── Experience.tsx    # Experience & Education
+│   ├── Projects.tsx      # Projects showcase
+│   ├── Contact.tsx       # Contact form
+│   ├── Footer.tsx        # Footer
+│   └── Navbar.tsx        # Navigation bar
+├── constant/
+│   └── constant.ts        # All data constants
+├── public/
+|   ├──cv/                 # cv.pdf
+|   ├──workflows/          # workflows json files
+│   └── images/            # Project images
+├── .env.local             # Environment variables (not in git)
+├── .gitignore             # Git ignore file
+├── next.config.js         # Next.js configuration
+├── tailwind.config.js     # Tailwind configuration
+└── package.json           # Dependencies
+```
+## 🎨 Customization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Update Personal Information 
 
-## Learn More
+Edit the constants in **constant/constant.ts**:
+```ts
+// Update navigation, skills, projects, experience, education, contact info
+export const contactInfo = [...]
+export const skillCategories = {...}
+export const projectsData = [...]
+export const experiences = [...]
+export const education = [...]
+export const contactInfo = [...]
+export const socialLinks = [...]
+export const quickLinks = [...]
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Update Images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Replace images in **public/images/** with your own project screenshots and profile pictures.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Deployment
 
-## Deploy on Vercel
+### Deploy to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push your code to GitHub
+2. Visit vercel.com
+3. Import your repository
+4. Add environment variables
+5. Deploy!
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+This project is MIT licensed.
+
+## 👤 Author
+
+### Mahmoud Saifan 
+
+- **Github :** https://github.com/MahmoudSfn123
+- **Linkedin :** https://www.linkedin.com/in/mahmoud-saifan
+- **Email :** Mahmoud.Saifan@hotmail.com
+
+***
+
+⭐️ If you like this project, please give it a star on GitHub! ⭐️
+
+***
+
+Made with ❤️ by Mahmoud Saifan
+
