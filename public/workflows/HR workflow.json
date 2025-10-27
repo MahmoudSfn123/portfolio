@@ -1,0 +1,1533 @@
+{
+  "name": "HR workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job Application",
+        "formDescription": "Web Developer (Junior, 0-2 Years Experience)\nJob Description:\nWe are looking for a Junior Web Developer to help build and maintain modern, responsive web applications. You will work closely with the development team to create seamless user experiences and robust backend functionality using Laravel and common web technologies.\n\nResponsibilities:\n\nDevelop and maintain web applications using Laravel, PHP, HTML, CSS, and JavaScript.\n\nCollaborate on UI/UX design implementation and frontend/backend integration.\n\nAssist in creating APIs and managing databases (MySQL).\n\nDebug and fix bugs, optimize application performance.\n\nWrite clean, maintainable code and documentation.\n\nParticipate in team meetings and code reviews.\n\nQualifications:\n\nBasic knowledge of PHP, Laravel framework, HTML, CSS, and JavaScript.\n\nUnderstanding of RESTful APIs and relational databases.\n\nWillingness to learn new technologies and frameworks.\n\nGood communication skills and teamwork mindset.\n\nAI Automation Developer (Junior, 0-2 Years Experience)\nJob Description:\nWe are seeking a Junior AI Automation Developer to assist in building intelligent automation workflows using platforms like n8n and Google Cloud services. You will help automate business processes, integrate AI tools, and optimize operations through smart workflows.\n\nResponsibilities:\n\nDesign, configure, and maintain automation workflows using n8n.\n\nIntegrate AI and cloud services (Google Cloud Functions, APIs) into workflows.\n\nCollaborate with the team to gather requirements and develop automation solutions.\n\nMonitor and troubleshoot workflow executions and improve performance.\n\nDocument workflows and automation processes clearly.\n\nQualifications:\n\nBasic experience with n8n or other workflow automation tools.\n\nFamiliarity with Google Cloud Platform services and APIs.\n\nUnderstanding of scripting languages (JavaScript/Python) for automation tasks.\n\nProblem-solving skills and eagerness to learn AI and cloud technologies.\n\nGood communication and collaboration skills.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Years of experience",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Upload your CV",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Applied for",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Web developer"
+                  },
+                  {
+                    "option": "AI automation"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f7cd066e-66b7-4370-89b5-ff9d55052190",
+      "name": "On form submission",
+      "webhookId": "367ef378-368a-4879-8796-87895f20c9eb"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "Upload_your_CV",
+        "name": "={{ $json['Upload your CV'][0].filename }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1tzzKQm0bSnDU6X1ppZ04Yo_uRzDLsI0Z",
+          "mode": "list",
+          "cachedResultName": "N8N",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1tzzKQm0bSnDU6X1ppZ04Yo_uRzDLsI0Z"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "85d3d8b4-e846-47e5-9876-b9315a353c77",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "OgTOwq4wea0aX2t8",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7753ba38-7c77-4183-868d-b60b27427c66",
+              "name": "Name",
+              "value": "={{ $('On form submission').item.json['First Name'] }} {{ $('On form submission').item.json['Last Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d9ca910d-7298-4682-a981-505502f9f304",
+              "name": "Email",
+              "value": "={{ $('On form submission').item.json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "26c53f14-3c96-4196-9566-d1b9590613fa",
+              "name": "Phone",
+              "value": "={{ $('On form submission').item.json.Phone }}",
+              "type": "string"
+            },
+            {
+              "id": "a5a88e69-8315-4d08-a2f2-43c4cbe72f2d",
+              "name": "Applied for",
+              "value": "={{ $('On form submission').item.json['Applied for'] }}",
+              "type": "string"
+            },
+            {
+              "id": "9dee8e21-9c27-49e7-adff-e3cda9680b79",
+              "name": "CV Link",
+              "value": "={{ $json.webViewLink }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ec30feba-4af5-46ef-a601-6a8ab6b4c2e2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRJJt16NcTT0iwp",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblRJJt16NcTT0iwp"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Phone": "={{ $json.Phone }}",
+            "Applied for": "={{ $json['Applied for'] }}",
+            "CV Link": "={{ $json['CV Link'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Applied for",
+              "displayName": "Applied for",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CV Link",
+              "displayName": "CV Link",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "screening questions",
+              "displayName": "screening questions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "3725f540-da60-414e-8017-0f4b9f0a8c08",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.fields['CV Link'] }}",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        832,
+        0
+      ],
+      "id": "e98a6593-0525-4689-ac15-8d7e71a6edd2",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "OgTOwq4wea0aX2t8",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "39b9288f-d8f4-4560-9df5-7410246b2323",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Job Description: {{ $('Edit Fields').item.json['Applied for'] }}\n\nResume:\n{{ $json.text }}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Compare the following job description and resume. Assign a qualification score between 0 and 1, where 1 indicates the best match.\n\nProvide only the score and the reason for the score in less than 20 words.\n\nApplicant information should be retrieved using the Search-records-in-Airtable tool.\n\nJob descriptions:\n\n1) Junior Web Developer (0-2 Years Experience)\nResponsibilities:\n- Develop and maintain web applications using Laravel, PHP, HTML, CSS, and JavaScript.\n- Collaborate on UI/UX design implementation and frontend/backend integration.\n- Assist in creating APIs and managing databases (MySQL).\n- Debug and fix bugs, optimize application performance.\n- Write clean, maintainable code and documentation.\n- Participate in team meetings and code reviews.\nQualifications:\n- Basic knowledge of PHP, Laravel, HTML, CSS, JavaScript.\n- Understanding of RESTful APIs and relational databases.\n- Willingness to learn new technologies.\n- Good communication and teamwork skills.\n\n2) Junior AI Automation Developer (0-2 Years Experience)\nResponsibilities:\n- Design, configure, and maintain automation workflows using n8n.\n- Integrate AI and cloud services (Google Cloud).\n- Collaborate on automation solutions.\n- Monitor and improve workflow performance.\n- Document workflows clearly.\nQualifications:\n- Basic experience with n8n or automation tools.\n- Familiarity with Google Cloud services and APIs.\n- Understanding scripting languages (JavaScript/Python).\n- Problem-solving skills and eagerness to learn.\n- Good communication and collaboration skills.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "119ce56b-a348-4b21-829b-9f02d587ec04",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        176
+      ],
+      "id": "fd69d202-fe4a-448e-8d1e-2c33e6622917",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"score\": 0.6,\n  \"reason\": \"Strong Laravel, PHP, JS skills and AI automation experience match both roles well.\"\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1520,
+        176
+      ],
+      "id": "5cce7aef-d1a6-432e-9b42-cb8764f32f9a",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRJJt16NcTT0iwp",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblRJJt16NcTT0iwp"
+        },
+        "filterByFormula": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Filter_By_Formula', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1376,
+        176
+      ],
+      "id": "82851c9a-6518-43a3-923c-466ca02cfb94",
+      "name": "Search-records-in-Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "acc5678f-06b2-45a5-b282-81567cd5e199",
+              "leftValue": "={{ $json.output.score }}",
+              "rightValue": 0.5,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1712,
+        0
+      ],
+      "id": "3e805997-3651-40b5-a0fc-bf6ffe476683",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblr5j6tSzoz3XIsa",
+          "mode": "list",
+          "cachedResultName": "Results",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblr5j6tSzoz3XIsa"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record').item.json.id }}",
+            "Stage": "No hire",
+            "CV Score": "={{ $json.output.score }}",
+            "CV Score Notes": "={{ $json.output.reason }}",
+            "Name": "={{ $('Edit Fields').item.json.Name }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Interviewing",
+                  "value": "Interviewing"
+                },
+                {
+                  "name": "No hire",
+                  "value": "No hire"
+                },
+                {
+                  "name": "Hire",
+                  "value": "Hire"
+                },
+                {
+                  "name": "Decision Needed",
+                  "value": "Decision Needed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CV Score",
+              "displayName": "CV Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CV Score Notes",
+              "displayName": "CV Score Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1936,
+        304
+      ],
+      "id": "84e7e334-a445-4b56-944d-2cc31ec2f95b",
+      "name": "Rejected",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblr5j6tSzoz3XIsa",
+          "mode": "list",
+          "cachedResultName": "Results",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblr5j6tSzoz3XIsa"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record').item.json.id }}",
+            "CV Score": "={{ $('AI Agent').item.json.output.score }}",
+            "Name": "={{ $('Edit Fields').item.json.Name }}",
+            "Stage": "Interviewing",
+            "CV Score Notes": "={{ $('AI Agent').item.json.output.reason }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Interviewing",
+                  "value": "Interviewing"
+                },
+                {
+                  "name": "No hire",
+                  "value": "No hire"
+                },
+                {
+                  "name": "Hire",
+                  "value": "Hire"
+                },
+                {
+                  "name": "Decision Needed",
+                  "value": "Decision Needed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CV Score",
+              "displayName": "CV Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CV Score Notes",
+              "displayName": "CV Score Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1920,
+        -96
+      ],
+      "id": "48c4a8a9-ff90-41d8-aa31-6f61206e28ca",
+      "name": "Create or update a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Candidate details:\nName: {{ $('Edit Fields').item.json.Name }}\nScore: {{ $('AI Agent').item.json.output.score }}\nScore Note: {{ $('AI Agent').item.json.output.reason }}\n\nBased on the candidate details above, generate exactly 5 interview questions tailored to this candidate.\n\nIMPORTANT: Output ONLY valid JSON, nothing else. The JSON must have this exact structure:\n\n{\n  \"questions\": [\n    \"Question 1?\",\n    \"Question 2?\",\n    \"Question 3?\",\n    \"Question 4?\",\n    \"Question 5?\"\n  ]\n}\n\nMake sure your response contains no text outside the JSON block.\n"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        -96
+      ],
+      "id": "74d174ff-ff0a-4c22-a23b-830741e25f67",
+      "name": "generate questionnaires",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "={{ $json.query1 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "={{ $json.query2 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "={{ $json.query3 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "={{ $json.query4 }}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "={{ $json.query5 }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        2832,
+        -96
+      ],
+      "id": "7b19f797-e0d5-48d8-af26-bde1bc9c8364",
+      "name": "Form",
+      "webhookId": "28d24d79-c6de-44f0-b3bc-bbb871703b77"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawJsonString = $json[\"content\"][\"parts\"][0][\"text\"];\nconst parsed = JSON.parse(rawJsonString);\nconst questions = parsed.questions;\n\n// Combine all questions into one object with query1, query2, ... keys\nconst output = {};\nquestions.forEach((q, index) => {\n  output[`query${index + 1}`] = q;\n});\n\n// Return one item with all queries as fields\nreturn [{ json: output }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        -96
+      ],
+      "id": "fdb18b0f-8f59-4705-aa14-48130a1afb34",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblTGY7h6wREACzAt",
+          "mode": "list",
+          "cachedResultName": "Questionnairies",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblTGY7h6wREACzAt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Question 1": "={{ $('Code').item.json.query1 }}",
+            "Question 2": "={{ $('Code').item.json.query2 }}",
+            "Question 3": "={{ $('Code').item.json.query3 }}",
+            "Question 4": "={{ $('Code').item.json.query4 }}",
+            "Question 5": "={{ $('Code').item.json.query5 }}",
+            "id": "={{ $('Create a record').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Question 1",
+              "displayName": "Question 1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Question 2",
+              "displayName": "Question 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Question 3",
+              "displayName": "Question 3",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Question 4",
+              "displayName": "Question 4",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Question 5",
+              "displayName": "Question 5",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3040,
+        -96
+      ],
+      "id": "3c8c2798-ee16-4b36-99aa-0689c6266c07",
+      "name": "Create or update a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "app3RBbbc674VkI8x",
+          "mode": "list",
+          "cachedResultName": "HR ",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblRJJt16NcTT0iwp",
+          "mode": "list",
+          "cachedResultName": "Candidats",
+          "cachedResultUrl": "https://airtable.com/app3RBbbc674VkI8x/tblRJJt16NcTT0iwp"
+        },
+        "id": "={{ $('Create a record').item.json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        3344,
+        144
+      ],
+      "id": "4ddb5dc7-1058-4308-89ca-0f87cceccf21",
+      "name": "Search-records-in-Airtable1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "2eeZqlrMMpGAavXL",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Candidate Name: {{ $('Edit Fields').item.json.Name }}\nJob Applied For: {{ $('Edit Fields').item.json['Applied for'] }}\nQualification Score: {{ $('AI Agent').item.json.output.score }}\nQualification Note: {{ $('AI Agent').item.json.output.reason }}\n\nPlease generate the rejection email based on the above information.\n"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "=You are a professional HR assistant. Write a polite and professional rejection email to a candidate.  The email should: - Address the candidate by their full name. - Mention the job position they applied for. - Briefly inform them that they were not selected. - Encourage them to apply for future opportunities. - Maintain a respectful and empathetic tone. - Be concise (max 150 words).  Return ONLY valid JSON with two fields: \"subject\" and \"content\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        2128,
+        304
+      ],
+      "id": "10632a69-6690-4953-b389-2038d82d02f6",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.content }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2704,
+        304
+      ],
+      "id": "88b8ab0f-f932-47c6-90b8-abad0a120439",
+      "name": "rejected message",
+      "webhookId": "06d07054-967a-48ab-b3bc-a537c610d0c8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LiYvSf8MEEdEjcis",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.content }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3824,
+        -96
+      ],
+      "id": "45af864d-a603-403e-8715-d66547bcbf37",
+      "name": "interview message",
+      "webhookId": "78cf5324-9316-43d3-9e87-7243a16dbb93",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LiYvSf8MEEdEjcis",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3616,
+        -96
+      ],
+      "id": "d865098f-d0e1-4df6-bc94-325080cf045d",
+      "name": "separate subject and content"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2496,
+        304
+      ],
+      "id": "d188e89c-b25b-4f18-b732-0b76615e93d1",
+      "name": "separate subject and message"
+    },
+    {
+      "parameters": {
+        "content": "Rejected Candidate\n",
+        "height": 320,
+        "width": 1136,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1904,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "aa11d6c0-18f6-4ff1-93e7-7681c5f37e9c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "bca67638d06a021549aa9d265567537a6fa31214ae233fc0c0821cbdfa3eb7a3@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "HR "
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        4128,
+        112
+      ],
+      "id": "32fddf01-e8a1-4736-a25f-d78cd9c452ee",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "ZuabBDasxiMlhM6j",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Check the HR's calendar for available 30-minute time slots within working hours (8 AM - 5 PM)the next day.Schedule the meeting and confirm the time with the cadidate. Ensure that the meeting time is aligned with the candidate's and HR's availability \n\nInputs:\n   The HR's calendar      for scheduling.\n   Today's date:{{ $today }}\n\nUse the calendar tool to book the meeting book a meeting in claendar tool \n\nGive back the following information:\nStart Time:\nEnd Time:"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "=You are an intelligent assistant responsible for scheduling meetings between HR and candidates.\n\nYour tasks:\n1. Check the HR's calendar for available 30-minute slots within working hours (8 AM to 5 PM) on the next day.\n2. Schedule a meeting that aligns with both the HR's and the candidate's availability using the calendar scheduling tool.\n3. Write a personalized confirmation email to the candidate that includes the scheduled meeting time.\n\nInputs available:\n- HR's calendar for scheduling.\n- Today's date: {{ $today }}\n- Candidate's full name: {{candidateName}}  (assume this will be dynamically provided)\n\nReturn ONLY valid JSON in the following format:\n\n{\n  \"startTime\": \"ISO 8601 format start time of the meeting\",\n  \"endTime\": \"ISO 8601 format end time of the meeting\",\n  \"confirmationEmail\": \"A polite and professional email to the candidate confirming the meeting time, addressed by their name.\"\n}\n\nMake sure the confirmation email clearly states the date and time of the meeting and encourages the candidate to reach out with any questions. and seperate subject and message \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        4032,
+        -96
+      ],
+      "id": "4a6a230f-dd90-4a01-95e9-3f954dc6f227",
+      "name": "book meeting",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.Email }}",
+        "subject": "={{ $json.confirmationEmail.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.confirmationEmail.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        -96
+      ],
+      "id": "fe908732-8e8e-4ce1-ab78-50c0da1a3ec7",
+      "name": "Send a message",
+      "webhookId": "dd8a9ffc-2d63-4ab4-998e-e263253f2dc2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LiYvSf8MEEdEjcis",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4384,
+        -96
+      ],
+      "id": "26b1d631-bb84-494e-b4e2-3dfe92be37f9",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 496,
+        "width": 1792
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -112,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "904bce27-c6a6-4e45-a67a-61022c9eb608",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 416,
+        "width": 1376,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1872,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "f11e730d-0170-49b8-a0e4-7fb7fb11fd58",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1680,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3264,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "a50a6629-9bee-40d0-8665-e71ad0a44d0b",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Candidate Name: {{ $('Edit Fields').item.json.Name }}\nJob Applied For: {{ $('Edit Fields').item.json['Applied for'] }}\nQualification Score: {{ $('AI Agent').item.json.output.score }}\nQualification Note: {{ $('AI Agent').item.json.output.reason }}\n\nPlease write a personalized email to the candidate based on this information.\n\nInclude this sentence near the end: \"We will send you another email to set the appointment for the meeting or the interview.\"\n\nReturn your response ONLY as valid JSON in the following format:\n\n{\n  \"subject\": \"Email subject here\",\n  \"content\": \"Full email body here\"\n}\n\nHR Name : Mohammad Kabalan\n\n"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "=You are a professional HR assistant tasked with writing a personalized email to a job candidate.  Before composing the email, use the Search-records-in-Airtable tool to retrieve the candidate's full information.  The email must: - Address the candidate by their full name. - Mention the job position they applied for. - Reference their qualification score and a brief positive note. - Encourage the candidate about next steps. - Maintain a friendly, respectful tone. - Be concise (no more than 150 words).  Only generate the email content after retrieving the candidate data from Airtable."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        3264,
+        -96
+      ],
+      "id": "6f43956f-2193-4e26-a8f4-ff87879398ca",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search-records-in-Airtable": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create or update a record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a record": {
+      "main": [
+        [
+          {
+            "node": "generate questionnaires",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generate questionnaires": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form": {
+      "main": [
+        [
+          {
+            "node": "Create or update a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a record1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search-records-in-Airtable1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Message a model",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "separate subject and message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "separate subject and content": {
+      "main": [
+        [
+          {
+            "node": "interview message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "separate subject and message": {
+      "main": [
+        [
+          {
+            "node": "rejected message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "interview message": {
+      "main": [
+        [
+          {
+            "node": "book meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "book meeting",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "book meeting": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "separate subject and content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "667ab2e4-8014-4c0e-9263-e1ac20db2260",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9351c6cfa5c2eef6705df26688081a97f6771acc20aa278a83c155df1a3f9fcc"
+  },
+  "id": "U7iP3zaj8cmcfnLP",
+  "tags": []
+}

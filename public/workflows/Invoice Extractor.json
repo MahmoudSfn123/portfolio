@@ -1,0 +1,2056 @@
+{
+  "name": "Invoice Extractor",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        768
+      ],
+      "id": "1371b129-0a1c-46c6-a987-a1b21ff61971",
+      "name": "Telegram Trigger",
+      "webhookId": "80455a6b-2fae-4e55-815d-63f5fd8caac4",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.document }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "992990f5-88d6-45b2-a33e-7fc2305c9042"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Document"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c8fe4dde-5958-499f-a18e-25c3c34171c7",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bd124569-f5b6-4b57-913c-d7491a0a78e0",
+                    "leftValue": "={{ $json.message.voice }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voice"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -80,
+        752
+      ],
+      "id": "434f3a64-a308-454f-9ae7-e6eb83980bd4",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07d96a24-5345-41fa-b69a-93ca6d8f104e",
+              "name": "message.chat.id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69a9d24d-0c77-471a-9892-2ee599acf1e2",
+              "name": "message.document.file_id",
+              "value": "={{ $json.message.document.file_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1a2154e7-f81c-4004-bc8e-9c7b4ff3a598",
+              "name": "message.document.mime_type",
+              "value": "={{ $json.message.document.mime_type }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        -176
+      ],
+      "id": "537c2756-08da-4af3-bd18-a713c789d4b4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "يلا وصلت الصورة و لح نبلش شغل يا كبير ",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        -176
+      ],
+      "id": "b69235a3-3c55-4b03-8e2a-e481b2a636bd",
+      "name": "Send a text message",
+      "webhookId": "55bec7c7-63b5-41b5-ab09-802917fa656e",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Edit Fields').item.json.message.document.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1088,
+        -176
+      ],
+      "id": "f5e84edc-ace6-446e-a094-b8b0eeb57dc0",
+      "name": "Get a file",
+      "webhookId": "7fbd4e85-95e6-420c-acc4-c2e2e95b68c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        -176
+      ],
+      "id": "714d632f-a9fa-4c36-acb2-b97c184a4180",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "{{GROQ_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"What's in this image?\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": {\n            \"url\": \"data:image/jpeg;base64,{{ $json.data }}\"\n          }\n        }\n      ]\n    }\n  ],\n  \"model\": \"meta-llama/llama-4-scout-17b-16e-instruct\",\n  \"temperature\": 1,\n  \"max_completion_tokens\": 1024,\n  \"top_p\": 1,\n  \"stream\": false,\n  \"stop\": null\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1504,
+        -176
+      ],
+      "id": "9f2cc496-0753-4e32-aaa8-4deae8b32251",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "content": "=Extract the key information from this invoice text and return ONLY a JSON object with these exact fields.\n\n-date(format YYYY-MM-DD)\n-amount(the total amount with currency symbol)\n-Description(brief description of main service/product)\n-company_person(who the invoice is from or to)\n\nReturn ONLY the JSON Object, no other text\n\nTime now is {{ $now }} <-- Use this as reference when deciding the date when the user says today or tomorrow(+1 to the number) or yesterday(-1 to the number) (format : YYYY-MM-DD)",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "systemMessage": "=You are a data extraction AI.  \nExtract the required fields from the provided text and return ONLY a raw JSON object — no markdown, no code blocks, no additional keys, no explanations, no extra structure.  \n\nRequired JSON format:\n{\n  \"date\": \"YYYY-MM-DD\",\n  \"company_name\": \"string\",\n  \"products\": [\n    { \"name\": \"string\", \"price_usd\": number }\n  ],\n  \"description\":\"string\",\n  \"total_price_usd\": number\n}\n\nRules:\n- Output must start with `{` and end with `}` — no wrapping in any other objects or arrays.\n- Do not include \"content\", \"parts\", \"role\", or any other metadata.\n- Prices must be numeric in USD without currency symbols.\n- Date must be in YYYY-MM-DD format.\n- Use only the data available in the invoice text.\n\nInvoice text:\n{{ $json.choices[0].message.content }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        -176
+      ],
+      "id": "d16af3bc-6a0b-4906-84ce-acc645d28ebd",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        -176
+      ],
+      "id": "1262d313-3258-4463-a18d-7a659e2dfb99",
+      "name": "JSON Formt"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company_Name": "={{ $json.company_name }}",
+            "Date ": "={{ $json.date }}",
+            "Description": "={{ $json.description }}",
+            "Amount": "={{ $json.total_price_usd }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2256,
+        -176
+      ],
+      "id": "19e06389-3461-49b1-ac9f-60cd21d34a45",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Date {{ $json['Date '] }} and amount {{ $json.Amount }} and description {{ $json.Description }} and {{ $json.Company_Name }}"
+            },
+            {
+              "content": "Create a freindly message asking if the invoice information is correct . Use a casual but professional tone with emojis .Format it nicely for easy reading .\n",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "you are a professional ai assistant that creates casual confirmation messages "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        -176
+      ],
+      "id": "56551844-ad12-4029-9ccc-4d5b86812173",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Edit Fields').item.json.message.chat.id }}",
+        "text": "={{ $json.content.parts[0].text }}",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Yes",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {},
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2816,
+        -176
+      ],
+      "id": "547a8844-38f5-4e1b-8205-e1d44600d84b",
+      "name": "Send a text message1",
+      "webhookId": "133b0102-5a0c-4403-8610-d62e5e085969",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bf16f87e-5a0d-4223-bf7b-bbc3c668ddc4",
+              "leftValue": "={{ $json.message.document.mime_type }}",
+              "rightValue": "image/jpeg",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "d23eb4fb-7f97-4a05-b87f-f84785e77548",
+              "leftValue": "={{ $json.message.document.mime_type }}",
+              "rightValue": "image/png",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -32
+      ],
+      "id": "87219b28-f520-47cd-a2f1-2042594ee6e2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07d96a24-5345-41fa-b69a-93ca6d8f104e",
+              "name": "message.chat.id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "69a9d24d-0c77-471a-9892-2ee599acf1e2",
+              "name": "message.document.file_id",
+              "value": "={{ $json.message.document.file_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1a2154e7-f81c-4004-bc8e-9c7b4ff3a598",
+              "name": "message.document.mime_type",
+              "value": "={{ $json.message.document.mime_type }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        96
+      ],
+      "id": "b9bd6a2f-db65-4afd-b1d6-63abf4da56b7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "وصل الملف يا غالي و لح نبلش الشغل",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        96
+      ],
+      "id": "f61c3858-b6b5-446b-8e5d-9f7d8bd6f791",
+      "name": "Send a text message2",
+      "webhookId": "55bec7c7-63b5-41b5-ab09-802917fa656e",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Edit Fields1').item.json.message.document.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1088,
+        96
+      ],
+      "id": "bdcc7f92-a695-4a7f-8a39-c62795e0f5a7",
+      "name": "Get a file1",
+      "webhookId": "7fbd4e85-95e6-420c-acc4-c2e2e95b68c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "لان ما فينا دغري نجيب المعلومات من الصورة حولنا الصورة لbase64 و رجعنا بعتناهاgrok ل",
+        "height": 288,
+        "width": 1008
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        -272
+      ],
+      "typeVersion": 1,
+      "id": "ea4273ca-c2c0-4241-b8ca-e23f7f578222",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        96
+      ],
+      "id": "a2ebedda-1fdd-40f9-b63c-090f87318fdc",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.text }}"
+            },
+            {
+              "content": "=Extract the key information from this invoice text and return ONLY a JSON object with these exact fields.\n\n-date(format YYYY-MM-DD)\n-amount(the total amount with currency symbol)\n-Description(brief description of main service/product)\n-company_person(who the invoice is from or to)\n\nReturn ONLY the JSON Object, no other text\n\nTime now is {{ $now }} <-- Use this as reference when deciding the date when the user says today or tomorrow(+1 to the number) or yesterday(-1 to the number) (format : YYYY-MM-DD)",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "systemMessage": "=You are a data extraction AI.  \nExtract the required fields from the provided text and return ONLY a raw JSON object — no markdown, no code blocks, no additional keys, no explanations, no extra structure.  \n\nRequired JSON format:\n{\n  \"date\": \"YYYY-MM-DD\",\n  \"company_name\": \"string\",\n  \"products\": [\n    { \"name\": \"string\", \"price_usd\": number }\n  ],\n  \"description\":\"string\",\n  \"total_price_usd\": number\n}\n\nRules:\n- Output must start with `{` and end with `}` — no wrapping in any other objects or arrays.\n- Do not include \"content\", \"parts\", \"role\", or any other metadata.\n- Prices must be numeric in USD without currency symbols.\n- Date must be in YYYY-MM-DD format.\n- Use only the data available in the invoice text.\n\nInvoice text:\n{{ $json.text }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        96
+      ],
+      "id": "c9466d48-2e1b-4ae8-b872-a32570104686",
+      "name": "Message a model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        96
+      ],
+      "id": "044b5449-9472-4fa0-ab66-07643ab606be",
+      "name": "JSON Formt1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company_Name": "={{ $json.company_person }}",
+            "Date ": "={{ $json.date }}",
+            "Description": "={{ $json.Description }}",
+            "Amount": "={{ $json.amount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2064,
+        96
+      ],
+      "id": "86a992cd-b6b6-447a-a53c-eac4d50aba23",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Date {{ $json['Date '] }} and amount {{ $json.Amount }} and description {{ $json.Description }} and {{ $json.Company_Name }}"
+            },
+            {
+              "content": "Create a freindly message asking if the invoice information is correct . Use a casual but professional tone with emojis .Format it nicely for easy reading .\n",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "you are a professional ai assistant that creates casual confirmation messages "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        96
+      ],
+      "id": "7972694e-b641-4170-b39c-0db38f511b97",
+      "name": "Message a model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Edit Fields1').item.json.message.chat.id }}",
+        "text": "={{ $json.content.parts[0].text }}",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Yes",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {},
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2624,
+        96
+      ],
+      "id": "dffb2caf-f9f8-48b0-8d10-fb641cb50269",
+      "name": "Send a text message3",
+      "webhookId": "133b0102-5a0c-4403-8610-d62e5e085969",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "Yes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e77270f5-5e87-45e5-ab28-c94aa14ff77a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Yes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3f510c2a-68be-418d-aab1-515c0f7ba6c1",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "No",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        560
+      ],
+      "id": "f1447bfc-48b9-45f1-ba91-fe90a7bc2f1d",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "عراسي يا كبير",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        368
+      ],
+      "id": "21a91a69-1580-4747-9dc2-7b3048425262",
+      "name": "Send a text message4",
+      "webhookId": "fc6a913d-3f4b-4f49-91bd-a2add6f9b8ee",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        912,
+        752
+      ],
+      "id": "cad70b24-cc89-4b01-8279-8397f73054e6",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "startIndex": "={{ $json.lastRowNumber }}"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1328,
+        752
+      ],
+      "id": "ef888c2d-1fd3-464a-b6bf-c5232a73ea60",
+      "name": "Delete rows or columns from sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "بدي اعمل ازالة لأخر سطر انزاد فبجيب أخر سطر برجع بعمل ازالة",
+        "height": 256,
+        "width": 688
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "baa96654-5976-419f-8761-ab6df4b7cadb",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRows = $input.all();\nconst lastRow = allRows[allRows.length -1];\n\nreturn {\n  lastRowNumber:lastRow.json.row_number,\n  lastRowData:lastRow.json\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        752
+      ],
+      "id": "6352e7e2-14dd-4a51-b4e9-752637badd4e",
+      "name": "get last row"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64e20083-0d2a-402f-8281-f1d1c8cebdff",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "8aa59cb3-aa8e-4c83-a0cd-bf45d161bb33",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "No",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        768
+      ],
+      "id": "55cc7736-0d78-44ba-bfcb-2669be9b2e04",
+      "name": "Yes or No"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "You are a professional text analyzer , You must analyze the message received and choose weither it is an invoice information like for example \"I paid 30 dollars to buy pizza from pizza hut \",or it is anything else like a normal message , you must only output 1 thing either the name invoice if it is an invoice or the name General if it is general"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        528,
+        1200
+      ],
+      "id": "1ad925ed-ab19-432f-a25f-c9b7ad6d223a",
+      "name": "Message a model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e0b4be9-c44c-44f8-9880-841b54567b71",
+              "leftValue": "={{ $json.content.parts[0].text }}",
+              "rightValue": "General",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1088,
+        1200
+      ],
+      "id": "ae20c667-0fbe-491f-8569-3ad8d6ea070e",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Telegram Trigger').item.json.message.text }}"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "you are a answering questions .You must answer the message you receive"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        1024
+      ],
+      "id": "d0bb4d58-e19c-4a19-bfc7-6a8677f13607",
+      "name": "Message a model5",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        1024
+      ],
+      "id": "21f7e5bf-3ece-416e-aaff-45ba0ffaba0d",
+      "name": "Send a text message5",
+      "webhookId": "91e204da-5090-47ab-996d-91d83d024b24",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Switch').item.json.message.text }}"
+            },
+            {
+              "content": "=Extract the key information from this invoice text and return ONLY a JSON object with these exact fields.\n\n-date(format YYYY-MM-DD)\n-amount(the total amount with currency symbol)\n-Description(brief description of main service/product)\n-company_person(who the invoice is from or to)\n\nReturn ONLY the JSON Object, no other text\n\nTime now is {{ $now }} <-- Use this as reference when deciding the date when the user says today or tomorrow(+1 to the number) or yesterday(-1 to the number) (format : YYYY-MM-DD)",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "systemMessage": "=You are a data extraction AI.  \nExtract the required fields from the provided text and return ONLY a raw JSON object — no markdown, no code blocks, no additional keys, no explanations, no extra structure.  \n\nRequired JSON format:\n{\n  \"date\": \"YYYY-MM-DD\",\n  \"company_name\": \"string\",\n  \"products\": [\n    { \"name\": \"string\", \"price_usd\": number }\n  ],\n  \"description\":\"string\",\n  \"total_price_usd\": number\n}\n\nRules:\n- Output must start with `{` and end with `}` — no wrapping in any other objects or arrays.\n- Do not include \"content\", \"parts\", \"role\", or any other metadata.\n- Prices must be numeric in USD without currency symbols.\n- Date must be in YYYY-MM-DD format.\n- Use only the data available in the invoice text.\n\nInvoice text:\n{{ $json.choices[0].message.content }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        1376
+      ],
+      "id": "f284c74b-9bf6-4ef7-a3d1-07d2b6893f2a",
+      "name": "Message a model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        1376
+      ],
+      "id": "19f21c00-cf76-46da-b570-fa8efa260916",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company_Name": "={{ $json.company_person }}",
+            "Date ": "={{ $json.date }}",
+            "Description": "={{ $json.Description }}",
+            "Amount": "={{ $json.amount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1936,
+        1376
+      ],
+      "id": "111b5de2-eb6e-43e9-80dd-07a4c8e75c74",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Date {{ $json['Date '] }} and amount {{ $json.Amount }} and description {{ $json.Description }} and {{ $json.Company_Name }}"
+            },
+            {
+              "content": "Create a freindly message asking if the invoice information is correct . Use a casual but professional tone with emojis .Format it nicely for easy reading .\n",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "you are a professional ai assistant that creates casual confirmation messages "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        2144,
+        1376
+      ],
+      "id": "ea42ba7a-b4f6-4bc4-bda3-78676afd1ff3",
+      "name": "Message a model7",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.content.parts[1].text }}",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Yes",
+                    "additionalFields": {}
+                  },
+                  {
+                    "text": "No",
+                    "additionalFields": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {},
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2496,
+        1376
+      ],
+      "id": "a4b0618f-77be-4d7c-bf1d-2a0df3f407ab",
+      "name": "Send a text message6",
+      "webhookId": "133b0102-5a0c-4403-8610-d62e5e085969",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        1712
+      ],
+      "id": "d2876505-e228-44a6-b8b2-e173ae91224d",
+      "name": "Get a file2",
+      "webhookId": "67149369-6492-40a7-afcb-3641efec5b7b",
+      "credentials": {
+        "telegramApi": {
+          "id": "6XA2Fjqdu2202bzr",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        976,
+        1712
+      ],
+      "id": "020d1bcb-3740-40f8-a01c-cfb7c5f4f676",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Copy binary as is\nconst binary = items[0].binary.data;\n\n// Force correct mime type\nbinary.mimeType = 'audio/ogg';\n\nreturn [\n  {\n    json: {},\n    binary: {\n      data: binary\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        1712
+      ],
+      "id": "14cbfeb0-c573-4ad3-b854-4a15ca146a1f",
+      "name": "convert mime type to ogg"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=\n{{ $json.content.parts[0].text }}"
+            },
+            {
+              "content": "=Extract the key information from this invoice text and return ONLY a JSON object with these exact fields.\n\n-date(format YYYY-MM-DD)\n-amount(the total amount with currency symbol)\n-Description(brief description of main service/product)\n-company_person(who the invoice is from or to)\n\nReturn ONLY the JSON Object, no other text\n\nTime now is {{ $now }} <-- Use this as reference when deciding the date when the user says today or tomorrow(+1 to the number) or yesterday(-1 to the number) (format : YYYY-MM-DD)",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "systemMessage": "=You are a data extraction AI.  \nExtract the required fields from the provided text and return ONLY a raw JSON object — no markdown, no code blocks, no additional keys, no explanations, no extra structure.  \n\nRequired JSON format:\n{\n  \"date\": \"YYYY-MM-DD\",\n  \"company_name\": \"string\",\n  \"products\": [\n    { \"name\": \"string\", \"price_usd\": number }\n  ],\n  \"description\":\"string\",\n  \"total_price_usd\": number\n}\n\nRules:\n- Output must start with `{` and end with `}` — no wrapping in any other objects or arrays.\n- Do not include \"content\", \"parts\", \"role\", or any other metadata.\n- Prices must be numeric in USD without currency symbols.\n- Date must be in YYYY-MM-DD format.\n- Use only the data available in the invoice text.\n\nInvoice text:\n{{ $json.choices[0].message.content }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        1712
+      ],
+      "id": "28e5e5a8-94b7-44cc-bc3e-3637cabdaf6e",
+      "name": "Message a model8",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JKzNhAeUQ4SPdul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $json[\"content\"][\"parts\"][0][\"text\"];\n\n// Remove markdown code fences ```json and ```\nconst jsonString = rawText\n  .replace(/```json\\s*/, '')  // remove opening ```json (with optional spaces)\n  .replace(/\\s*```$/, '');    // remove closing ```\n\n// Now parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(jsonString);\n} catch (error) {\n  throw new Error('Failed to parse JSON: ' + error.message);\n}\n\n// Now you can access parsed.subject and parsed.content\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        1712
+      ],
+      "id": "500c1643-d84c-4b87-a98a-6ff4b0a70f44",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ",
+          "mode": "list",
+          "cachedResultName": "N8N Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oKzzWvDaeL9CZWYAiOIlJz8Vgke-klLK_p9WcWymkRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company_Name": "={{ $json.company_name }}",
+            "Date ": "={{ $json.date }}",
+            "Description": "={{ $json.description }}",
+            "Amount": "={{ $json.total_price_usd }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1776,
+        1712
+      ],
+      "id": "1bcf76f9-1e46-4cb5-b982-ac061cd9bff8",
+      "name": "Append row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AtfxtxeE79lutPXG",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Yes or No",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "JSON Formt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Formt": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "JSON Formt1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Formt1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Message a model3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "get last row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get last row": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Yes or No": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model4": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Message a model5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model5": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model6": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Message a model7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model7": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file2": {
+      "main": [
+        [
+          {
+            "node": "convert mime type to ogg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert mime type to ogg": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model8": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Message a model8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "48450941-6c14-40da-ae9f-43b714651a77",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9351c6cfa5c2eef6705df26688081a97f6771acc20aa278a83c155df1a3f9fcc"
+  },
+  "id": "LzUtIEmp5NTstaSx",
+  "tags": []
+}
